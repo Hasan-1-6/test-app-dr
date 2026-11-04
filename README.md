@@ -52,3 +52,4 @@ VITE_USE_MOCK_PRODUCTS=true
 - Product and category images can be supplied as public local assets or absolute cloud URLs through the product/category data.
 
 See `INTEGRATION_NOTES.md` and `FINAL_HANDOVER_GUIDE.md` before connecting the backend.
+# test-app-dr
