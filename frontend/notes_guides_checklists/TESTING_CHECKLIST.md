@@ -1,4 +1,3 @@
-# Shopora final verification checklist
 
 ## Install and build
 - [ ] `npm install` completes without errors.
