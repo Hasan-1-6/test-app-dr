@@ -13,7 +13,6 @@ export const sampleProducts: Product[] = [
     category: "Electronics",
     rating: 4.7,
     reviewCount: 128,
-    stock: 24,
     bestseller: true,
   },
   {
@@ -27,7 +26,6 @@ export const sampleProducts: Product[] = [
     category: "Electronics",
     rating: 4.5,
     reviewCount: 94,
-    stock: 16,
     bestseller: true,
   },
   {
@@ -41,7 +39,6 @@ export const sampleProducts: Product[] = [
     category: "Accessories",
     rating: 4.6,
     reviewCount: 76,
-    stock: 12,
     bestseller: true,
   },
   {
@@ -55,7 +52,6 @@ export const sampleProducts: Product[] = [
     category: "Fashion",
     rating: 4.4,
     reviewCount: 61,
-    stock: 20,
     bestseller: true,
   },
   {
@@ -68,7 +64,6 @@ export const sampleProducts: Product[] = [
     category: "Home",
     rating: 4.3,
     reviewCount: 42,
-    stock: 9,
     bestseller: true,
   },
   {
@@ -82,7 +77,6 @@ export const sampleProducts: Product[] = [
     category: "Accessories",
     rating: 4.2,
     reviewCount: 37,
-    stock: 0,
     bestseller: true,
   },
   {
@@ -95,7 +89,6 @@ export const sampleProducts: Product[] = [
     category: "Fashion",
     rating: 4.5,
     reviewCount: 53,
-    stock: 18,
     bestseller: true,
   },
   {
@@ -108,7 +101,6 @@ export const sampleProducts: Product[] = [
     category: "Home",
     rating: 4.1,
     reviewCount: 29,
-    stock: 30,
     bestseller: true,
   },
 ];

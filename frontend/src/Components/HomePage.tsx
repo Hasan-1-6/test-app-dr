@@ -70,7 +70,7 @@ export default function HomePage({
                     src={category.image}
                     alt=""
                     fallbackLabel={category.name}
-                    fallbackIcon={category.emoji}
+                    fallbackIcon="🛍️"
                     className="h-full w-full transition-transform duration-500 group-hover:scale-105"
                     imageClassName="h-full w-full object-cover"
                   />

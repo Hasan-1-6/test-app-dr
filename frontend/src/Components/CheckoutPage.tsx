@@ -38,7 +38,8 @@ export default function CheckoutPage({
     0
   );
 
-  const shipping = subtotal >= 999 || subtotal === 0 ? 0 : 79;
+  const FREE_DELIVERY_MIN = 500;
+  const shipping = subtotal >= FREE_DELIVERY_MIN || subtotal === 0 ? 0 : 79;
   const total = subtotal + shipping;
 
   function updateField(field: string, value: string) {

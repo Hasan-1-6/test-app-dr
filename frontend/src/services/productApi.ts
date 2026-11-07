@@ -61,14 +61,10 @@ function isProduct(value: unknown): value is Product {
     typeof product.category === "string" &&
     typeof product.rating === "number" &&
     typeof product.reviewCount === "number" &&
-    typeof product.stock === "number" &&
     (product.bestseller === undefined ||
       typeof product.bestseller === "boolean") &&
     (product.brand === undefined || typeof product.brand === "string") &&
-    (product.unit === undefined || typeof product.unit === "string") &&
-    (product.subcategoryId === undefined || typeof product.subcategoryId === "string") &&
     (product.categorySlug === undefined || typeof product.categorySlug === "string") &&
-    (product.searchKeywords === undefined || typeof product.searchKeywords === "string") &&
-    (product.freeDeliveryMin === undefined || typeof product.freeDeliveryMin === "number")
+    (product.searchKeywords === undefined || typeof product.searchKeywords === "string")
   );
 }

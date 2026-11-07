@@ -17,7 +17,7 @@ export default function CategoryPage({ cartCount }: CategoryPageProps) {
         <div className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-700">Browse by interest</p>
           <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Explore Categories</h1>
-          <p className="mt-3 text-sm leading-6 text-slate-500">Find the right collection, explore its subcategories, and discover products selected for everyday life.</p>
+          <p className="mt-3 text-sm leading-6 text-slate-500">Find the right collection and discover products selected for everyday life.</p>
         </div>
 
         <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 lg:grid-cols-4">
@@ -27,9 +27,8 @@ export default function CategoryPage({ cartCount }: CategoryPageProps) {
               to={`/categories/${category.slug}`}
               className="group relative isolate flex min-h-64 flex-col justify-end overflow-hidden rounded-2xl bg-[#E9E5DC] p-4 text-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl sm:min-h-80 sm:rounded-3xl sm:p-6"
             >
-              <FallbackImage src={category.image} alt={`${category.name} collection`} fallbackLabel={category.name} fallbackIcon={category.emoji} className="absolute inset-0 -z-20 h-full w-full transition duration-700 group-hover:scale-105" imageClassName="h-full w-full object-cover" />
+              <FallbackImage src={category.image} alt={`${category.name} collection`} fallbackLabel={category.name} fallbackIcon="🛍️" className="absolute inset-0 -z-20 h-full w-full transition duration-700 group-hover:scale-105" imageClassName="h-full w-full object-cover" />
               <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/25 to-black/5" />
-              <span className="absolute left-4 top-4 flex size-10 items-center justify-center rounded-full bg-white/90 text-xl text-[#20211F] sm:left-5 sm:top-5">{category.emoji}</span>
               <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/75">Collection 0{index + 1}</span>
               <h2 className="mt-2 text-lg font-semibold leading-tight sm:text-2xl">{category.name}</h2>
               <p className="mt-2 line-clamp-2 text-xs leading-5 text-white/80 sm:text-sm">{category.tagline}</p>

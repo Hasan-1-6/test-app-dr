@@ -14,16 +14,16 @@ export default function LandingPage() {
 
   // 2. Dummy product so ProductCart has live data to render
   const sampleProduct: Product = {
-    id: 1,
+    id: 'landing-1',
     name: 'Wireless Headphones',
+    description: 'Immersive sound for everyday listening.',
     price: 99.99,
     originalPrice: 129.99,
-    stock: 5,
     rating: 4.5,
-    reviewsCount: 12,
+    reviewCount: 12,
     image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&q=80',
     category: 'Electronics',
-  } as unknown as Product;
+  };
 
   // 3. Event handlers that respond to component actions
   const handleAddToCart = (product: Product) => {

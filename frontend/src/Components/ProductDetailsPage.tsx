@@ -28,9 +28,8 @@ export default function ProductDetailsPage({
     `₹${price.toLocaleString("en-IN")}`;
 
   function handleAddToCart() {
-    if (!product || product.stock <= 0) return;
-
-    onAddToCart(product, Math.min(quantity, product.stock));
+    if (!product) return;
+    onAddToCart(product, quantity);
   }
 
   return (
@@ -40,7 +39,7 @@ export default function ProductDetailsPage({
       <main className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6 lg:px-10">
         <Link
           to="/products"
-          className="inline-flex items-center gap-2 text-sm text-slate-600 hover:text-indigo-700"
+          className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-indigo-700"
         >
           <ArrowLeft size={16} />
           Back to products
@@ -56,7 +55,7 @@ export default function ProductDetailsPage({
             <button
               type="button"
               onClick={retry}
-              className="mt-4 rounded-full bg-indigo-600 px-5 py-3 text-white hover:bg-indigo-700"
+              className="mt-4 rounded-full bg-indigo-600 px-5 py-3 text-sm font-semibold text-white"
             >
               Try again
             </button>
@@ -69,7 +68,7 @@ export default function ProductDetailsPage({
             </p>
             <Link
               to="/products"
-              className="mt-6 inline-flex rounded-full bg-indigo-600 px-5 py-3 text-sm font-semibold text-white hover:bg-indigo-700"
+              className="mt-6 inline-flex rounded-full bg-indigo-600 px-5 py-3 text-sm font-semibold text-white"
             >
               Browse products
             </Link>
@@ -129,7 +128,8 @@ export default function ProductDetailsPage({
                           ((product.originalPrice - product.price) /
                             product.originalPrice) *
                             100,
-                        )}% off
+                        )}
+                        % off
                       </span>
                     </>
                   )}
@@ -139,59 +139,43 @@ export default function ProductDetailsPage({
                 {product.description}
               </p>
 
-              <p
-                className={`mt-5 text-sm font-semibold ${
-                  product.stock > 0 ? "text-green-700" : "text-red-600"
-                }`}
-              >
-                {product.stock > 0
-                  ? `${product.stock} available in stock`
-                  : "Currently out of stock"}
-              </p>
-
-              {product.stock > 0 && (
-                <div className="mt-6 flex items-center gap-4">
-                  <span className="text-sm font-medium">Quantity</span>
-                  <div className="flex items-center rounded-full border border-[#D8D4CB] bg-white">
-                    <button
-                      type="button"
-                      aria-label="Decrease quantity"
-                      disabled={quantity <= 1}
-                      onClick={() =>
-                        setQuantity((current) => Math.max(1, current - 1))
-                      }
-                      className="rounded-l-full p-3 disabled:opacity-40"
-                    >
-                      <Minus size={16} />
-                    </button>
-                    <span className="min-w-10 text-center text-sm font-semibold">
-                      {quantity}
-                    </span>
-                    <button
-                      type="button"
-                      aria-label="Increase quantity"
-                      disabled={quantity >= product.stock}
-                      onClick={() =>
-                        setQuantity((current) =>
-                          Math.min(product.stock, current + 1),
-                        )
-                      }
-                      className="rounded-r-full p-3 disabled:opacity-40"
-                    >
-                      <Plus size={16} />
-                    </button>
-                  </div>
+              <div className="mt-6 flex items-center gap-4">
+                <span className="text-sm font-medium">Quantity</span>
+                <div className="flex items-center rounded-full border border-[#D8D4CB] bg-white">
+                  <button
+                    type="button"
+                    aria-label="Decrease quantity"
+                    disabled={quantity <= 1}
+                    onClick={() =>
+                      setQuantity((current) => Math.max(1, current - 1))
+                    }
+                    className="rounded-l-full p-3 disabled:opacity-40"
+                  >
+                    <Minus size={16} />
+                  </button>
+                  <span className="min-w-10 text-center text-sm font-semibold">
+                    {quantity}
+                  </span>
+                  <button
+                    type="button"
+                    aria-label="Increase quantity"
+                    onClick={() =>
+                      setQuantity((current) => current + 1)
+                    }
+                    className="rounded-r-full p-3"
+                  >
+                    <Plus size={16} />
+                  </button>
                 </div>
-              )}
+              </div>
 
               <button
                 type="button"
-                disabled={product.stock <= 0}
                 onClick={handleAddToCart}
-                className="mt-8 flex w-full items-center justify-center gap-2 rounded-full bg-indigo-600 px-6 py-4 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300 sm:w-auto sm:min-w-64"
+                className="mt-8 flex w-full items-center justify-center gap-2 rounded-full bg-indigo-600 px-6 py-4 text-sm font-semibold text-white transition hover:bg-indigo-700 sm:w-auto sm:min-w-64"
               >
                 <ShoppingCart size={18} />
-                {product.stock <= 0 ? "Out of stock" : "Add to Cart"}
+                Add to Cart
               </button>
 
               <p className="mt-4 text-xs text-slate-500">

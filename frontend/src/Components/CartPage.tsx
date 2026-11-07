@@ -114,11 +114,10 @@ export default function CartPage({
                                                 <button
                                                     type="button"
                                                     aria-label={`Increase ${product.name} quantity`}
-                                                    disabled={quantity >= product.stock}
                                                     onClick={() =>
                                                         onUpdateQuantity(product.id, quantity + 1)
                                                     }
-                                                    className="rounded-r-full p-2 disabled:opacity-40"
+                                                    className="rounded-r-full p-2"
                                                 >
                                                     <Plus size={14} />
                                                 </button>

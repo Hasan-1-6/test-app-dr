@@ -9,14 +9,9 @@ export interface Product {
   category: string;
   rating: number;
   reviewCount: number;
-  stock: number;
   bestseller?: boolean;
   /** Optional catalog metadata used by category browsing and filtering. */
   brand?: string;
-  unit?: string;
-  subcategoryId?: string;
   categorySlug?: string;
   searchKeywords?: string;
-  freeDeliveryMin?: number;
 }
-

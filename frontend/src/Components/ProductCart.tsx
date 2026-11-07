@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Heart, ShoppingCart, Star } from "lucide-react";
 import { useWishlist } from "../hooks/useWishlist";
+import { FREE_DELIVERY_MIN } from "./category-data/types";
 import type { Product } from "../types/product";
 import FallbackImage from "./FallbackImage";
 
@@ -13,7 +14,6 @@ export default function ProductCart({
   product,
   onAddToCart,
 }: ProductCartProps) {
-  const outOfStock = product.stock <= 0;
   const { isWishlisted, toggleWishlist } = useWishlist();
   const wishlisted = isWishlisted(product.id);
 
@@ -52,7 +52,7 @@ export default function ProductCart({
           src={product.image}
           alt={product.name}
           fallbackLabel="Product image coming soon"
-          fallbackIcon={product.category.toLowerCase().includes("fashion") ? "👕" : product.category.toLowerCase().includes("beauty") ? "🧴" : product.category.toLowerCase().includes("electronics") ? "🎧" : product.category.toLowerCase().includes("grocery") ? "🛒" : "🛍️"}
+          fallbackIcon="🛍️"
           className="h-full w-full transition-transform duration-500 group-hover:scale-[1.03]"
           imageClassName="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />
@@ -62,14 +62,6 @@ export default function ProductCart({
           <span className="absolute left-3 top-3 rounded-full bg-[#4338CA] px-3 py-1 text-[11px] font-semibold text-white shadow-sm">
             Bestseller
           </span>
-        )}
-
-        {outOfStock && (
-          <div className="absolute inset-0 flex items-center justify-center bg-white/65">
-            <span className="rounded-full border border-white bg-white/95 px-4 py-2 text-sm font-semibold text-[#20211F] shadow-sm">
-              Out of stock
-            </span>
-          </div>
         )}
       </div>
 
@@ -91,7 +83,7 @@ export default function ProductCart({
           {product.description}
         </p>
 
-        {product.freeDeliveryMin !== undefined && product.price >= product.freeDeliveryMin && (
+        {product.price >= FREE_DELIVERY_MIN && (
           <p className="mt-2 text-xs font-medium text-green-700">Free delivery</p>
         )}
 
@@ -128,12 +120,11 @@ export default function ProductCart({
 
         <button
           type="button"
-          disabled={outOfStock}
           onClick={() => onAddToCart(product)}
-          className="mt-auto flex w-full items-center justify-center gap-2 rounded-xl bg-[#4338CA] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#3730A3] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4338CA] disabled:cursor-not-allowed disabled:bg-[#D6DEE7] disabled:text-[#586575] disabled:active:scale-100"
+          className="mt-auto flex w-full items-center justify-center gap-2 rounded-xl bg-[#4338CA] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#3730A3] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4338CA]"
         >
           <ShoppingCart size={16} aria-hidden="true" />
-          {outOfStock ? "Unavailable" : "Add to Cart"}
+          Add to Cart
         </button>
       </div>
     </article>

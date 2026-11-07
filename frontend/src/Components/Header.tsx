@@ -183,7 +183,7 @@ export default function Header({ cartCount = 0 }: HeaderProps) {
   return (
     <header className="sticky top-0 z-50 border-b border-[#E8E5DE] bg-white/95 backdrop-blur">
       <div className="bg-[#20211F] px-4 py-2 text-center text-[11px] font-medium tracking-wide text-white">
-        A little something extra: free shipping on orders over ₹999
+        A little something extra: free shipping on orders over ₹500
       </div>
 
       <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3 sm:px-6 lg:flex-nowrap lg:px-10">
