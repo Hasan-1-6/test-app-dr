@@ -1,0 +1,16 @@
+node_modules/
+.env
+/generated/prisma
+#Dpendencies
+node_modules
+#Build outputs
+dist/
+dist-ssr/
+*.local
+#Environment files
+.env
+#Editor and OS files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
