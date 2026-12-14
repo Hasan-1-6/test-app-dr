@@ -1,20 +1,11 @@
 
-import { sampleProducts } from "../Components/data/product";
 import type { Product } from "../types/product";
-import { categoryProducts } from "../Components/category-data/catalog";
 
 const API_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL ?? "http://localhost:3000/api"
 ).replace(/\/$/, "");
 
-const USE_MOCK_PRODUCTS =
-  import.meta.env.VITE_USE_MOCK_PRODUCTS !== "false";
-
 export async function getProducts(signal?: AbortSignal): Promise<Product[]> {
-  if (USE_MOCK_PRODUCTS) {
-    return [...sampleProducts, ...categoryProducts];
-  }
-
   const response = await fetch(`${API_BASE_URL}/products`, { signal });
 
   if (!response.ok) {
@@ -53,6 +44,9 @@ function isProduct(value: unknown): value is Product {
   return (
     typeof product.id === "string" &&
     typeof product.name === "string" &&
+    typeof product.stock === "number" &&
+    Number.isSafeInteger(product.stock) &&
+    product.stock >= 0 &&
     typeof product.description === "string" &&
     typeof product.price === "number" &&
     (product.originalPrice === undefined ||

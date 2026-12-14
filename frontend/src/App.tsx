@@ -12,7 +12,7 @@ import CategoryPage from "./Components/CategoryPage";
 import CategoryDetailPage from "./Components/CategoryDetailPage";
 import ContactPage from "./Components/ContactPage";
 import { WishlistProvider } from "./hooks/useWishlist";
-
+import OrderTrackingPage from "./Components/OrderTrackingPage";
 
 export interface CartItem {
   product: Product;
@@ -68,12 +68,20 @@ useEffect(() => {
     );
   }
 
+  function handleOrderPlaced() {
+    setCart([]);
+  }
+
   const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
 
   return (
     <BrowserRouter>
       <WishlistProvider>
       <Routes>
+        <Route
+        path="/track-order"
+          element={<OrderTrackingPage cartCount={cartCount} />}
+        />
         <Route
           path="/"
           element={
@@ -137,7 +145,13 @@ useEffect(() => {
         />
         <Route
           path="/checkout"
-          element={<CheckoutPage cart={cart} cartCount={cartCount} />}
+          element={
+            <CheckoutPage
+              cart={cart}
+              cartCount={cartCount}
+              onOrderPlaced={handleOrderPlaced}
+            />
+          }
         />
         <Route
           path="*"

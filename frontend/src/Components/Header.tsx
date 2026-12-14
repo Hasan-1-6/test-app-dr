@@ -205,6 +205,7 @@ export default function Header({ cartCount = 0 }: HeaderProps) {
           >
             Bestsellers
           </Link>
+          <NavLink to="/track-order" className={navLinkClass}>Track order</NavLink>
           <NavLink to="/contact" className={navLinkClass}>Contact</NavLink>
         </nav>
 
@@ -246,6 +247,7 @@ export default function Header({ cartCount = 0 }: HeaderProps) {
             { label: "Categories", to: "/categories" },
             { label: "Shop", to: "/products" },
             { label: "Bestsellers", to: "/products?filter=bestseller" },
+            { label: "Track order", to: "/track-order" },
             { label: "Contact", to: "/contact" },
           ].map((item) => (
             <NavLink

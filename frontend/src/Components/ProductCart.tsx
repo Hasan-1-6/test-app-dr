@@ -83,6 +83,12 @@ export default function ProductCart({
           {product.description}
         </p>
 
+        {product.stock === 0 && (
+          <p className="mt-2 text-sm font-semibold text-red-700">
+            Out of stock
+          </p>
+        )}
+
         {product.price >= FREE_DELIVERY_MIN && (
           <p className="mt-2 text-xs font-medium text-green-700">Free delivery</p>
         )}

@@ -16,6 +16,7 @@ export default function LandingPage() {
   const sampleProduct: Product = {
     id: 'landing-1',
     name: 'Wireless Headphones',
+    stock: 25,
     description: 'Immersive sound for everyday listening.',
     price: 99.99,
     originalPrice: 129.99,

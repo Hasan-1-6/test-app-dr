@@ -17,6 +17,7 @@ export interface ShoporaCategory {
 const toShoporaProduct = (product: CategoryProduct, config: CategoryConfig): Product => ({
   id: `${config.slug}-${product.id}`,
   name: product.name,
+  stock: 25,
   description: `${product.brand}. A selected item from our ${config.name.toLowerCase()} collection.`,
   price: product.price,
   originalPrice: product.originalPrice,

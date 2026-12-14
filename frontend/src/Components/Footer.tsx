@@ -18,6 +18,7 @@ const footerGroups = [
       { label: "Contact us", to: "/contact" },
       { label: "Shopping cart", to: "/cart" },
       { label: "Checkout", to: "/checkout" },
+      { label: "Track order", to: "/track-order" },
     ],
   },
 ];

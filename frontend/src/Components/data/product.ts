@@ -5,6 +5,7 @@ export const sampleProducts: Product[] = [
   {
     id: "p1",
     name: "Wireless Headphones",
+    stock: 25,
     description: "Immersive sound for everyday listening.",
     price: 2499,
     originalPrice: 3499,
@@ -18,6 +19,7 @@ export const sampleProducts: Product[] = [
   {
     id: "p2",
     name: "Classic Smart Watch",
+    stock: 25,
     description: "A smart companion for your daily routine.",
     price: 3999,
     originalPrice: 4999,
@@ -31,6 +33,7 @@ export const sampleProducts: Product[] = [
   {
     id: "p3",
     name: "Everyday Backpack",
+    stock: 25,
     description: "A versatile bag for work, travel and study.",
     price: 1599,
     originalPrice: 1999,
@@ -44,6 +47,7 @@ export const sampleProducts: Product[] = [
   {
     id: "p4",
     name: "Minimal Sneakers",
+    stock: 25,
     description: "Comfortable everyday style.",
     price: 2199,
     originalPrice: 2799,
@@ -57,6 +61,7 @@ export const sampleProducts: Product[] = [
   {
     id: "p5",
     name: "Modern Table Lamp",
+    stock: 25,
     description: "Warm lighting for a comfortable home.",
     price: 1299,
     image:
@@ -69,6 +74,7 @@ export const sampleProducts: Product[] = [
   {
     id: "p6",
     name: "Travel Sunglasses",
+    stock: 25,
     description: "A simple finishing touch for your outfit.",
     price: 999,
     originalPrice: 1299,
@@ -82,6 +88,7 @@ export const sampleProducts: Product[] = [
   {
     id: "p7",
     name: "Cotton Everyday Shirt",
+    stock: 25,
     description: "A versatile wardrobe essential.",
     price: 1199,
     image:
@@ -94,6 +101,7 @@ export const sampleProducts: Product[] = [
   {
     id: "p8",
     name: "Ceramic Coffee Mug",
+    stock: 25,
     description: "Your favorite drink, served simply.",
     price: 399,
     image:
